@@ -3,24 +3,14 @@
     <string name="nerava_providers">Search providers</string>
     <string name="nerava_provider_add">Add provider</string>
     <string name="nerava_external_provider">This provider opens its official search. Native results require a dedicated API integration.</string>
-    <string name="nerava_native_explanation">Search through the official YouTube API with your own key. Without a key, open search on YouTube.</string>
-    <string name="nerava_key_needed">Enter your own YouTube Data API v3 key for native search.</string>
-    <string name="nerava_key_configure">Configure YouTube key</string>
-    <string name="nerava_key_help">Enable YouTube Data API v3 in your Google Cloud project and create a restricted key. Read-only searches have a quota. Enter the key here only; it stays encrypted on this device.</string>
-    <string name="nerava_key_console">Open Google Cloud console</string>
-    <string name="nerava_key_label">YouTube API key</string>
-    <string name="nerava_key_saved">Key saved (enter new key to replace)</string>
+    <string name="nerava_native_explanation">Experimental metadata search without a key. Results open on YouTube; no media extraction. Use only where permitted by the service.</string>
     <string name="nerava_save">Save</string>
     <string name="nerava_remove">Remove</string>
-    <string name="nerava_secure_error">Could not save encrypted key. No plaintext fallback.</string>
     <string name="nerava_provider_help">Search URL with {query}, or paste a completed search link. Example: https://example.com/search?q={query}.</string>
     <string name="nerava_provider_name">Provider name</string>
     <string name="nerava_provider_url">Search address</string>
     <string name="nerava_provider_invalid">Invalid or already added search address (HTTPS required).</string>
     <string name="nerava_provider_builtin">Included providers</string>
-    <string name="nerava_key_error">Check your API key, API enabled status and daily quota.</string>
-    <string name="orca_official_mode">Use official API</string>
-    <string name="orca_public_mode_help">Without a key, search opens YouTube. Save a key and enable the official API for in-app results.</string>
     <string name="orca_provider_suggestions">Optional providers</string>
     <string name="orca_provider_opt_in">Only YouTube is enabled by default. Select what appears in Discover.</string>
 </resources>

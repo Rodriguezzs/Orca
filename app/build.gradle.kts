@@ -47,8 +47,8 @@ android {
         applicationId = if (project.hasProperty("orcaLegacyId")) "dev.nerava.audio" else "dev.orca.audio"
         minSdk = 24
         targetSdk = 35
-        versionCode = currentVersionCode + 60
-        versionName = "$baseVersionName-orca.7-public"
+        versionCode = currentVersionCode + 70
+        versionName = "$baseVersionName-orca.8-public"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
@@ -179,6 +179,7 @@ dependencies {
     ksp(libs.room.compiler)
 
     implementation(libs.okhttp)
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.26.5")
 
     implementation(libs.bundles.youtubedlAndroid)
 

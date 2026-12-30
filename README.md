@@ -9,7 +9,7 @@ Um aplicativo Android de código aberto para organizar sua descoberta de áudio 
 ## Recursos
 
 - Interface própria com tema azul-petróleo, ícones adaptativos e tema escuro.
-- Busca do YouTube: abre a pesquisa oficial; resultados na interface via YouTube Data API v3, com uma chave própria. Resultados podem ser abertos no YouTube ou compartilhados pelo link.
+- Busca integrada experimental de metadados do YouTube, sem chave da API oficial ou servidor do Orca. Resultados podem ser abertos no YouTube ou copiados pelo link oficial.
 - Buscadores HTTPS personalizáveis e atalhos opcionais para Spotify e Amazon Music.
 - Openverse opcional: descoberta e download de arquivos de áudio disponibilizados diretamente pela fonte como CC0 ou domínio público, após conferência da licença.
 - Ferramentas gerais herdadas do Seal para mídias que o usuário está autorizado a utilizar.
@@ -29,11 +29,12 @@ Para os testes unitários:
 
     ./gradlew -PnoSplits :app:testGenericDebugUnitTest
 
-A chave opcional do YouTube fica armazenada localmente e criptografada pelo Android Keystore. Consultas são enviadas aos serviços selecionados; nenhuma chave pessoal está incluída no repositório. Consulte os [termos do YouTube](https://www.youtube.com/t/terms) e a [política da API](https://developers.google.com/youtube/terms/developer-policies).
+A pesquisa experimental utiliza NewPipeExtractor apenas para metadados, com transporte restrito a consultas e sem resolução de streams. Não exige chave nem backend do Orca. Não é uma integração oficial do YouTube: os [termos do serviço](https://www.youtube.com/t/terms) restringem acesso automatizado sem autorização. Use a pesquisa somente quando permitido; se indisponível, abra a pesquisa oficial. Não há chave pessoal incluída no repositório.
 
 ## Créditos e licença
 
 - Fork de [Seal](https://github.com/JunkFood02/Seal), desenvolvido por JunkFood02 e colaboradores. Histórico original preservado.
+- [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) (GPL-3.0-or-later), usado somente na busca experimental.
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) e [youtubedl-android](https://github.com/yausername/youtubedl-android), além das demais dependências creditadas na interface.
 - Orca: personalização e desenvolvimento por Rodriguezzs, com colaboração de Mira.
 

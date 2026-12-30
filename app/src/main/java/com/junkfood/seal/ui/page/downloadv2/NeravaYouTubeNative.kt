@@ -1,9 +1,6 @@
 package com.junkfood.seal.ui.page.downloadv2
 
-import java.net.HttpURLConnection
 import java.net.URI
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 
 internal data class NeravaVideo(val id: String, val title: String, val channel: String, val thumbnail: String?, val durationSeconds: Long? = null) {
@@ -11,11 +8,7 @@ internal data class NeravaVideo(val id: String, val title: String, val channel: 
 }
 
 internal object NeravaYouTubeNative {
-    private const val MAX_RESPONSE = 1_048_576
     private val idPattern = Regex("[A-Za-z0-9_-]{11}")
-    internal fun endpoint(query: String): String =
-        "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=20&safeSearch=moderate&q=" +
-            NeravaProvider.encode(query.trim().take(160))
     private fun JsonObject.text(key: String) =
         (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty()
 
@@ -40,34 +33,4 @@ internal object NeravaYouTubeNative {
         }.distinctBy { it.id }.take(20)
     }
 
-    class SearchException(val status: Int) : Exception("YouTube search unavailable: HTTP $status")
-
-    suspend fun search(query: String, key: String): List<NeravaVideo> = withContext(Dispatchers.IO) {
-        require(key.isNotBlank())
-        // Key is submitted only to Google's API over TLS; never place it in a URL or log.
-        val connection = URI(endpoint(query)).toURL().openConnection() as HttpURLConnection
-        connection.connectTimeout = 10_000
-        connection.readTimeout = 12_000
-        connection.instanceFollowRedirects = false
-        connection.setRequestProperty("Accept", "application/json")
-        connection.setRequestProperty("X-Goog-Api-Key", key)
-        try {
-            val status = connection.responseCode
-            if (status != 200) throw SearchException(status)
-            val body = connection.inputStream.use { stream ->
-                val output = java.io.ByteArrayOutputStream()
-                val chunk = ByteArray(8192)
-                while (true) {
-                    val count = stream.read(chunk)
-                    if (count <= 0) break
-                    check(output.size() + count <= MAX_RESPONSE) { "Search response too large" }
-                    output.write(chunk, 0, count)
-                }
-                output.toString("UTF-8")
-            }
-            parse(body)
-        } finally {
-            connection.disconnect()
-        }
-    }
 }

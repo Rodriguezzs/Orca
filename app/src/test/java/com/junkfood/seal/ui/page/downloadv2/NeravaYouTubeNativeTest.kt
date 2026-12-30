@@ -6,12 +6,6 @@ class NeravaYouTubeNativeTest {
         val result = NeravaVideo("AbCdEf123_-", "title&autoplay=1", "creator", null)
         assertEquals("https://www.youtube.com/watch?v=AbCdEf123_-", result.watchUrl)
     }
-    @Test fun endpointIsOfficialAndEncoded() {
-        val endpoint = NeravaYouTubeNative.endpoint("cats & dogs")
-        assertTrue(endpoint.startsWith("https://www.googleapis.com/youtube/v3/search?"))
-        assertTrue(endpoint.endsWith("cats%20%26%20dogs"))
-        assertFalse(endpoint.contains("key="))
-    }
     @Test fun parsesOnlyVideoMetadataAndValidThumbnails() {
         val json = """
             {"items":[

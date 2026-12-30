@@ -104,6 +104,9 @@ fun AboutPage(
                     icon = Icons.Outlined.Description) { uriHandler.openUri("https://github.com/JunkFood02/Seal") }
             }
             item {
+                PreferenceItem(title = "NewPipeExtractor", description = "GPL-3.0-or-later · Search metadata", icon = Icons.Outlined.Description) { uriHandler.openUri("https://github.com/TeamNewPipe/NewPipeExtractor") }
+            }
+            item {
                 PreferenceItem(title = stringResource(R.string.orca_package), description = context.packageName) {
                     clipboardManager.setText(AnnotatedString(context.packageName))
                     ToastUtil.makeToast(R.string.info_copied)

@@ -31,8 +31,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -54,15 +52,12 @@ internal fun NeravaSearchDialog(onDismiss: () -> Unit, onOpenAudio: () -> Unit) 
     var openAudioEnabled by remember { mutableStateOf(settings.openAudioEnabled()) }
     var selected by rememberSaveable { mutableStateOf("") } // empty = native YouTube
     var query by rememberSaveable { mutableStateOf("") }
-    var key by remember { mutableStateOf(settings.loadYouTubeKey()) }
-    var officialApi by remember { mutableStateOf(settings.useOfficialApi() && key.isNotBlank()) }
     var showSettings by remember { mutableStateOf(false) }
     var submitted by rememberSaveable { mutableStateOf("") }
     var request by remember { mutableStateOf<Pair<String, Int>?>(null) }
     var revision by remember { mutableIntStateOf(0) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
-    var errorCode by remember { mutableIntStateOf(0) }
     var results by remember { mutableStateOf(emptyList<NeravaVideo>()) }
 
     fun openExternal(url: String) {
@@ -84,8 +79,6 @@ internal fun NeravaSearchDialog(onDismiss: () -> Unit, onOpenAudio: () -> Unit) 
             keyboard?.hide()
             if (selected.isNotEmpty()) {
                 providers.firstOrNull { it.template == selected }?.let { openExternal(it.url(query)) }
-            } else if (!officialApi || key.isBlank()) {
-                openExternal(NeravaYouTube.searchUrl(query))
             } else {
                 submitted = query.trim()
                 revision++
@@ -94,20 +87,15 @@ internal fun NeravaSearchDialog(onDismiss: () -> Unit, onOpenAudio: () -> Unit) 
         }
     }
 
-    LaunchedEffect(request, officialApi) {
+    LaunchedEffect(request) {
         val job = request ?: return@LaunchedEffect
         loading = true
         error = false
-        errorCode = 0
         results = emptyList()
         try {
-            results = if (officialApi && key.isNotBlank()) NeravaYouTubeNative.search(job.first, key)
-                else emptyList()
+            results = OrcaPublicSearch.search(job.first)
         } catch (canceled: CancellationException) {
             throw canceled
-        } catch (failure: NeravaYouTubeNative.SearchException) {
-            errorCode = failure.status
-            error = true
         } catch (_: Exception) {
             error = true
         } finally {
@@ -122,27 +110,6 @@ internal fun NeravaSearchDialog(onDismiss: () -> Unit, onOpenAudio: () -> Unit) 
             onOpenAudioEnabled = { value ->
                 openAudioEnabled = value
                 settings.setOpenAudioEnabled(value)
-            },
-            hasKey = key.isNotBlank(),
-            officialApi = officialApi,
-            onChangeMode = { value ->
-                officialApi = value
-                settings.setOfficialApi(value)
-                request = null
-                results = emptyList()
-                submitted = ""
-                error = false
-                loading = false
-            },
-            onSaveKey = { entered ->
-                if (settings.saveYouTubeKey(entered)) {
-                    key = entered.trim()
-                    if (key.isBlank()) {
-                        officialApi = false
-                        settings.setOfficialApi(false)
-                    }
-                    true
-                } else false
             },
             onChangeProviders = { changed ->
                 custom = changed
@@ -201,18 +168,11 @@ internal fun NeravaSearchDialog(onDismiss: () -> Unit, onOpenAudio: () -> Unit) 
                     }
                 } else {
                     Text(stringResource(R.string.nerava_native_explanation), style = MaterialTheme.typography.bodySmall)
-                    if (!officialApi || key.isBlank()) {
-                        Text(stringResource(R.string.nerava_key_needed))
-                        Button(onClick = { showSettings = true }) { Text(stringResource(R.string.nerava_key_configure)) }
-                        if (query.isNotBlank()) TextButton(onClick = {
-                            openExternal(NeravaYouTube.searchUrl(query))
-                        }) { Text(stringResource(R.string.nerava_external)) }
-                    } else if (loading) {
+                    if (loading) {
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                     } else if (error) {
                         Text(
-                            if (errorCode == 403 || errorCode == 429) stringResource(R.string.nerava_key_error)
-                            else stringResource(R.string.nerava_load_error),
+                            stringResource(R.string.nerava_load_error),
                             color = MaterialTheme.colorScheme.error,
                         )
                         TextButton(onClick = { openExternal(NeravaYouTube.searchUrl(query)) }) {
@@ -274,19 +234,12 @@ private fun NeravaProvidersDialog(
     custom: List<NeravaProvider>,
     openAudioEnabled: Boolean,
     onOpenAudioEnabled: (Boolean) -> Unit,
-    hasKey: Boolean,
-    officialApi: Boolean,
-    onChangeMode: (Boolean) -> Unit,
-    onSaveKey: (String) -> Boolean,
     onChangeProviders: (List<NeravaProvider>) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var address by rememberSaveable { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }
-    var keyError by remember { mutableStateOf(false) }
-    var apiKey by remember { mutableStateOf("") } // never placed in saved instance state
-    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.nerava_providers)) },
@@ -336,35 +289,6 @@ private fun NeravaProvidersDialog(
                         }
                     }
                 }
-                HorizontalDivider()
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.orca_official_mode), Modifier.weight(1f))
-                    Switch(checked = officialApi, onCheckedChange = onChangeMode, enabled = hasKey)
-                }
-                Text(stringResource(R.string.orca_public_mode_help), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.nerava_key_configure), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.nerava_key_help), style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW,
-                        Uri.parse("https://console.cloud.google.com/apis/library/youtube.googleapis.com"))) }
-                }) { Text(stringResource(R.string.nerava_key_console)) }
-                OutlinedTextField(value = apiKey, onValueChange = { apiKey = it.take(150) },
-                    singleLine = true, label = { Text(if (hasKey) stringResource(R.string.nerava_key_saved)
-                        else stringResource(R.string.nerava_key_label)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    visualTransformation = PasswordVisualTransformation())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
-                        keyError = !onSaveKey(apiKey)
-                        if (!keyError) apiKey = ""
-                    }, enabled = apiKey.isNotBlank()) { Text(stringResource(R.string.nerava_save)) }
-                    if (hasKey) TextButton(onClick = {
-                        keyError = !onSaveKey("")
-                        if (!keyError) apiKey = ""
-                    }) { Text(stringResource(R.string.nerava_remove)) }
-                }
-                if (keyError) Text(stringResource(R.string.nerava_secure_error), color = MaterialTheme.colorScheme.error)
-                HorizontalDivider()
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.nerava_close)) } },

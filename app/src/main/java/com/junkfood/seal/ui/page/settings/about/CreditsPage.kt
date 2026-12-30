@@ -71,6 +71,7 @@ fun CreditsPage(onNavigateBack: () -> Unit) {
     val creditsList =
         listOf(
             Credit("Seal · JunkFood02", GPL_V3, "https://github.com/JunkFood02/Seal"),
+            Credit("NewPipeExtractor", "GPL-3.0-or-later", "https://github.com/TeamNewPipe/NewPipeExtractor"),
             Credit("yt-dlp", UNLICENSE, ytdlpUrl),
             Credit("Read You", GPL_V3, readYou),
             Credit("youtubedl-android", GPL_V3, youtubedlAndroidUrl),
