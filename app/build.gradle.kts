@@ -48,7 +48,7 @@ android {
         minSdk = 24
         targetSdk = 35
         versionCode = currentVersionCode + 70
-        versionName = "$baseVersionName-orca.8-public"
+        versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
@@ -92,8 +92,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // Keep the first signed preview aligned with the tested debug runtime.
+            // NewPipeExtractor includes optional JVM JSR-223 classes absent on Android.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -103,9 +105,6 @@ android {
             }
         }
         debug {
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("githubPublish")
-            }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "Orca")

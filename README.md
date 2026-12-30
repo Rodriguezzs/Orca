@@ -4,7 +4,7 @@
 
 Um aplicativo Android de código aberto para organizar sua descoberta de áudio e vídeo, baseado no [Seal](https://github.com/JunkFood02/Seal).
 
-**Em desenvolvimento.** Este repositório contém o código-fonte da versão pública de teste. Não há APK de release publicado ainda.
+**Em desenvolvimento.** Baixe as versões experimentais na página [Releases](https://github.com/Rodriguezzs/Orca/releases).
 
 ## Recursos
 
@@ -24,7 +24,7 @@ Requisitos: JDK 21 e Android SDK 35.
 
 APK de desenvolvimento: app/build/outputs/apk/generic/debug/
 
-Pacote: dev.orca.audio (release); dev.orca.audio.debug (debug).
+Pacote: dev.orca.audio (release); dev.orca.audio.debug (debug). A versão de release tem assinatura própria; pode ser instalada separadamente da versão de teste.
 Para os testes unitários:
 
     ./gradlew -PnoSplits :app:testGenericDebugUnitTest
