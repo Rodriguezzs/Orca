@@ -137,7 +137,7 @@
     <string name="github_issue_desc">バグ報告や機能要望</string>
     <string name="info_copied">情報がクリップボードにコピーされました</string>
     <string name="remove_template">削除しますか？</string>
-    <string name="service_title">Seal でダウンロード中…</string>
+    <string name="service_title">Orca でダウンロード中…</string>
     <string name="subdirectory">サブフォルダに保存</string>
     <string name="subdirectory_desc">以下の項目名の各フォルダ内にファイルを保存</string>
     <string name="battery_configuration_desc">バックグラウンドでダウンロードするにはこのアプリのバッテリー最適化を無効にしてください</string>
@@ -308,9 +308,9 @@
     <string name="proxy_desc">インターネット接続にプロキシを使用する</string>
     <string name="proxy">プロキシ</string>
     <string name="format_preference">形式の設定</string>
-    <string name="custom_command_usage_msg">yt-dlp は動画をダウンロードするための強力なコマンドラインツールです。Seal は、直感的な GUI、通常のコマンドのプリセット、その他の追加機能を提供することで、yt-dlp をより使いやすくします。
+    <string name="custom_command_usage_msg">yt-dlp は動画をダウンロードするための強力なコマンドラインツールです。Orca は、直感的な GUI、通常のコマンドのプリセット、その他の追加機能を提供することで、yt-dlp をより使いやすくします。
 \n
-\nyt-dlp の高度な使用のために、Seal ではカスタムコマンドテンプレートをターミナルと同じように直接作成、保存、実行することができます。
+\nyt-dlp の高度な使用のために、Orca ではカスタムコマンドテンプレートをターミナルと同じように直接作成、保存、実行することができます。
 \n
 \nカスタムコマンドを使用する場合、ほとんどの GUI オプションや機能は無効になります。</string>
     <string name="split_video_msg">動画は %1$d 個のチャプターに分割されます</string>

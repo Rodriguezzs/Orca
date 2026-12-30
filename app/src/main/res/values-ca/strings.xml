@@ -162,7 +162,7 @@
     <string name="permission_issue_desc">Els directoris que són fora de «Download» i «Documents» no estan suportats</string>
     <string name="battery_configuration">Configuració de la bateria</string>
     <string name="battery_configuration_desc">Ignora l\'optimització de la bateria perquè aquesta aplicació pugui baixar vídeos en segon pla</string>
-    <string name="service_title">Seal està descarregant…</string>
+    <string name="service_title">Orca està descarregant…</string>
     <string name="translate">Tradueix</string>
     <string name="translate_desc">Ajudeu a traduir aquesta aplicació a Hosted Weblate</string>
     <string name="unknown_error">Error desconegut</string>
@@ -240,9 +240,9 @@
     <string name="clear">Neteja</string>
     <string name="add">Afegeix</string>
     <string name="shortcuts">Dreceres</string>
-    <string name="custom_command_usage_msg">yt-dlp és una potent eina de línia d\'ordres per baixar vídeos. Seal facilita l\'ús de yt-dlp proporcionant una interfície gràfica intuïtiva, ordres predefinides s i altres funcions addicionals.
+    <string name="custom_command_usage_msg">yt-dlp és una potent eina de línia d\'ordres per baixar vídeos. Orca facilita l\'ús de yt-dlp proporcionant una interfície gràfica intuïtiva, ordres predefinides s i altres funcions addicionals.
 \n
-\nPer a un ús avançat de yt-dlp, Seal permet crear, desar i executar plantilles d\'ordres personalitzades directament, com en un terminal.
+\nPer a un ús avançat de yt-dlp, Orca permet crear, desar i executar plantilles d\'ordres personalitzades directament, com en un terminal.
 \n
 \nQuan s\'utilitzen ordres personalitzades, la majoria de les opcions i funcions de la interfície gràfica es desactivaran.</string>
     <string name="edit_shortcuts_desc">Edita les dreceres personalitzades que es poden utilitzar per a compondre plantilles d\'ordres.</string>

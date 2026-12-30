@@ -126,7 +126,7 @@
     <string name="permission_issue_desc">Директорії за межами Documents/ й Download/ не пiдтримуються</string>
     <string name="battery_configuration">Налаштування батареї</string>
     <string name="battery_configuration_desc">Ігнорувати оптимізації батареї для фонових завантажень</string>
-    <string name="service_title">Seal завантажує…</string>
+    <string name="service_title">Orca завантажує…</string>
     <string name="unknown_error">Невідома помилка</string>
     <string name="translate">Перекласти</string>
     <string name="translate_desc">Допоможіть перекласти Seal на Weblate</string>
@@ -339,9 +339,9 @@
     </plurals>
     <string name="ua_header">Заголовок User-Agent</string>
     <string name="export_to_file">Експорт у файл</string>
-    <string name="custom_command_usage_msg">yt-dlp – це потужний інструмент командного рядка для завантаження відео. Seal полегшує використання yt-dlp, надаючи інтуїтивно зрозумілий графічний інтерфейс, пресети для поширених команд та інші додаткові можливості.
+    <string name="custom_command_usage_msg">yt-dlp – це потужний інструмент командного рядка для завантаження відео. Orca полегшує використання yt-dlp, надаючи інтуїтивно зрозумілий графічний інтерфейс, пресети для поширених команд та інші додаткові можливості.
 \n
-\nДля розширеного використання yt-dlp, Seal дозволяє створювати, зберігати й виконувати власні шаблони команд безпосередньо, як у терміналі.
+\nДля розширеного використання yt-dlp, Orca дозволяє створювати, зберігати й виконувати власні шаблони команд безпосередньо, як у терміналі.
 \n
 \nПід час використання власних команд більшість опцій та можливостей графічного інтерфейсу буде вимкнено.</string>
     <string name="presets">Пресети</string>

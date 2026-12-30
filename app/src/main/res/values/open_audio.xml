@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio_search">Open audio search</string>
+    <string name="open_audio_query">Search music by title or artist</string>
+    <string name="open_audio_submit">Search</string>
+    <string name="open_audio_explanation">Searches Openverse for public-domain or CC0 audio. Verify the source before downloading.</string>
+    <string name="open_audio_error">Search failed. Check your connection and try again.</string>
+    <string name="open_audio_empty">No matching open audio found.</string>
+    <string name="open_audio_source">View source</string>
+    <string name="open_audio_use">Use in downloader</string>
+    <string name="open_audio_unknown">Unknown creator</string>
+    <string name="open_audio_close">Close</string>
+    <string name="orca_direct_button">Download file</string>
+    <string name="orca_direct_title">Download authorized audio</string>
+    <string name="orca_direct_verify">Verify the license at the source. If downloading is permitted, confirm below. Files are saved in Music/Orca.</string>
+    <string name="orca_direct_license">View license</string>
+    <string name="orca_direct_confirm">Confirmed, download</string>
+    <string name="orca_direct_queued">Queued in Android Downloads. File will be saved in Music/Orca; check the notification for progress.</string>
+    <string name="orca_direct_unavailable">No verified direct audio file. Check the source.</string>
+    <string name="orca_direct_permission">Storage permission denied.</string>
+    <string name="orca_direct_notification">Authorized audio · %1$s</string>
+</resources>

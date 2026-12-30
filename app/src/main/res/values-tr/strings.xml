@@ -64,7 +64,7 @@
     <string name="download_directory_desc">Videoların ve ses dosyalarının nerede saklanacağını seçin</string>
     <string name="permission_issue">Depolama izni sorunu</string>
     <string name="battery_configuration">Pil yapılandırması</string>
-    <string name="service_title">Seal indiriyor…</string>
+    <string name="service_title">Orca indiriyor…</string>
     <string name="unknown_error">Bilinmeyen hata</string>
     <string name="translate_desc">Hosted Weblate\'de bu uygulamanın çevrilmesine yardımcı olun</string>
     <string name="video_directory">Video klasörü</string>
@@ -337,9 +337,9 @@
     <string name="unknown">Bilinmeyen</string>
     <string name="export_to_file">Dosyaya aktar</string>
     <string name="custom">Özel</string>
-    <string name="custom_command_usage_msg">yt-dlp, videoları indirmek için güçlü bir komut satırı aracıdır. Seal, sezgisel bir GUI, ortak komutlar için ön ayarlar ve diğer ek özellikler sağlayarak yt-dlp\'nin kullanımını kolaylaştırır.
+    <string name="custom_command_usage_msg">yt-dlp, videoları indirmek için güçlü bir komut satırı aracıdır. Orca, sezgisel bir GUI, ortak komutlar için ön ayarlar ve diğer ek özellikler sağlayarak yt-dlp\'nin kullanımını kolaylaştırır.
 \n
-\n yt-dlp\'nin gelişmiş kullanımı için Seal, tıpkı bir terminalde olduğu gibi özel komut şablonlarını doğrudan oluşturmanıza, kaydetmenize ve yürütmenize olanak tanır.
+\n yt-dlp\'nin gelişmiş kullanımı için Orca, tıpkı bir terminalde olduğu gibi özel komut şablonlarını doğrudan oluşturmanıza, kaydetmenize ve yürütmenize olanak tanır.
 \n
 \n Özel komutlar kullanıldığında GUI seçeneklerinin ve özelliklerinin çoğu devre dışı bırakılır.</string>
     <string name="clear_download_archive">İndirme arşivi temizlensin mi\?</string>

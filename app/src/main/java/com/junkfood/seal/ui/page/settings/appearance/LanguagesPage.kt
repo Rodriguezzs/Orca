@@ -165,16 +165,6 @@ private fun LanguagePageImpl(
         },
         content = {
             LazyColumn(modifier = Modifier, contentPadding = it) {
-                item {
-                    PreferencesHintCard(
-                        title = stringResource(R.string.translate),
-                        description = stringResource(R.string.translate_desc),
-                        icon = Icons.Outlined.Translate,
-                    ) {
-                        uriHandler.openUri(weblate)
-                    }
-                }
-
                 if (suggestedLocales.isNotEmpty()) {
 
                     item { PreferenceSubtitle(text = stringResource(id = R.string.suggested)) }

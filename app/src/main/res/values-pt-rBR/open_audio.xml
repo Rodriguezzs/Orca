@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio_search">Buscar áudio livre</string>
+    <string name="open_audio_query">Busque pelo título ou artista</string>
+    <string name="open_audio_submit">Pesquisar</string>
+    <string name="open_audio_explanation">Busca no Openverse áudio em domínio público ou CC0. Confira a fonte antes de baixar.</string>
+    <string name="open_audio_error">Falha na pesquisa. Confira a conexão e tente novamente.</string>
+    <string name="open_audio_empty">Nenhum áudio livre encontrado.</string>
+    <string name="open_audio_source">Ver fonte</string>
+    <string name="open_audio_use">Abrir no baixador</string>
+    <string name="open_audio_unknown">Autor desconhecido</string>
+    <string name="open_audio_close">Fechar</string>
+    <string name="orca_direct_button">Baixar arquivo</string>
+    <string name="orca_direct_title">Baixar áudio autorizado</string>
+    <string name="orca_direct_verify">Confira a licença na fonte. Se o download for permitido, confirme abaixo. O arquivo será salvo em Music/Orca.</string>
+    <string name="orca_direct_license">Ver licença</string>
+    <string name="orca_direct_confirm">Confirmo, baixar</string>
+    <string name="orca_direct_queued">Download enfileirado pelo Android. O arquivo será salvo em Music/Orca; acompanhe pela notificação.</string>
+    <string name="orca_direct_unavailable">Arquivo de áudio direto não verificado. Confira a fonte.</string>
+    <string name="orca_direct_permission">Permissão de armazenamento negada.</string>
+    <string name="orca_direct_notification">Áudio autorizado · %1$s</string>
+</resources>

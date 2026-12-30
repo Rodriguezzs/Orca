@@ -178,7 +178,7 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                 )
             }
 
-            AppUpdater()
+            // Local Orca builds are distributed separately from upstream Seal.
             YtdlpUpdater()
         }
     }

@@ -88,7 +88,7 @@
     <string name="permission_issue_desc">Direktoriji izvan Preuzimanja/ i Dokumenti/ nisu podržani</string>
     <string name="battery_configuration">Konfiguracija baterije</string>
     <string name="battery_configuration_desc">Ignorirajte optimizaciju baterije kako bi aplikacija mogla preuzimati u pozadini</string>
-    <string name="service_title">Seal preuzima…</string>
+    <string name="service_title">Orca preuzima…</string>
     <string name="unknown_error">Nepoznata greška</string>
     <string name="translate_desc">Pomognite prevesti ovu aplikaciju pomoću Hosted Weblate</string>
     <string name="prefix">Predložak puta</string>
@@ -338,9 +338,9 @@
     </plurals>
     <string name="export_to_file">Izvezi u datoteku</string>
     <string name="ua_header">Zaglavlje User-Agent</string>
-    <string name="custom_command_usage_msg">Yt-dlp je moćan alat naredbene linije za preuzimanje videozapisa. Seal olakšava korištenje yt-dlp-a pružajući intuitivni GUI, unaprijed postavljene postavke za uobičajene naredbe i druge dodatne značajke.
+    <string name="custom_command_usage_msg">Yt-dlp je moćan alat naredbene linije za preuzimanje videozapisa. Orca olakšava korištenje yt-dlp-a pružajući intuitivni GUI, unaprijed postavljene postavke za uobičajene naredbe i druge dodatne značajke.
 \n
-\nZa napredno korištenje yt-dlp-a, Seal vam omogućuje stvaranje, spremanje i izravno izvršavanje prilagođenih naredbenih predložaka, baš kao u terminalu.
+\nZa napredno korištenje yt-dlp-a, Orca vam omogućuje stvaranje, spremanje i izravno izvršavanje prilagođenih naredbenih predložaka, baš kao u terminalu.
 \n
 \nKada koristite prilagođene naredbe, većina GUI opcija i značajki bila bi onemogućena.</string>
     <string name="presets">Unaprijed postavljeno</string>

@@ -70,6 +70,7 @@ fun CreditsPage(onNavigateBack: () -> Unit) {
 
     val creditsList =
         listOf(
+            Credit("Seal · JunkFood02", GPL_V3, "https://github.com/JunkFood02/Seal"),
             Credit("yt-dlp", UNLICENSE, ytdlpUrl),
             Credit("Read You", GPL_V3, readYou),
             Credit("youtubedl-android", GPL_V3, youtubedlAndroidUrl),
@@ -90,7 +91,7 @@ fun CreditsPage(onNavigateBack: () -> Unit) {
             Credit("material-motion-compose", APACHE_V2, materialMotionCompose),
             Credit("unDraw", null, unDraw),
             Credit(
-                "App icon by Icons8",
+                "Upstream icons by Icons8",
                 "Universal Multimedia Licensing Agreement for Icons8",
                 icons8,
             ),

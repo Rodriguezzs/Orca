@@ -1,0 +1,6 @@
+<resources>
+    <string name="orca_tagline">Your library, your way.</string>
+    <string name="orca_package">Package name</string>
+    <string name="orca_upstream_issues">Original project issues (Seal)</string>
+    <string name="orca_issue_hint">For inherited issues, consult the original project or the relevant dependency. Orca has no public issue tracker yet.</string>
+</resources>

@@ -44,13 +44,11 @@ android {
     buildFeatures { buildConfig = true }
 
     defaultConfig {
-        applicationId = "com.junkfood.seal"
+        applicationId = if (project.hasProperty("orcaLegacyId")) "dev.nerava.audio" else "dev.orca.audio"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200_000_150
-        check(versionCode == currentVersionCode)
-
-        versionName = baseVersionName
+        versionCode = currentVersionCode + 60
+        versionName = "$baseVersionName-orca.7-public"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
@@ -110,7 +108,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Seal Debug")
+            resValue("string", "app_name", "Orca")
         }
     }
 
@@ -125,7 +123,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "Seal Preview")
+            resValue("string", "app_name", "Orca Preview")
         }
 
         create("fdroid") {
@@ -139,7 +137,7 @@ android {
     applicationVariants.all {
         outputs.all {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "Seal-${defaultConfig.versionName}-${name}.apk"
+                "Orca-${defaultConfig.versionName}-${name}.apk"
         }
     }
 

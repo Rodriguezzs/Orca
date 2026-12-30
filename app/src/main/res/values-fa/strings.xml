@@ -97,7 +97,7 @@
     <string name="subdirectory_desc">فایل‌ها را در پوشه‌هایی با نام حیطه مربوطه ذخیره کنید</string>
     <string name="permission_issue">مشکل در مجوز ذخیره سازی</string>
     <string name="permission_issue_desc">دایرکتوری های خارج از Download/ و Documents/ پشتیبانی نمی شوند</string>
-    <string name="service_title">Seal در حال دانلود است…</string>
+    <string name="service_title">Orca در حال دانلود است…</string>
     <string name="best_quality">بهترین کیفیت (پیش فرض)</string>
     <string name="settings_before_download">قبل از دانلود پیکربندی کنید</string>
     <string name="settings_before_download_desc">تنظیمات برگزیده را قبل از دانلود پیکربندی کنید</string>
@@ -344,7 +344,7 @@
     <string name="proxy">پروکسی</string>
     <string name="look_and_feel">بر و رو</string>
     <string name="interface_and_interaction">رابط و تعامل</string>
-    <string name="custom_command_usage_msg">yt-dlp یک ابزار دستور متنی برای دانلود ویدئو است. Seal، استفاده از yt-dlp را با کمک محیط گرافیک قابل‌فهم، دستورات مرسوم پیش‌فرض، و قابلیت‌های اضافی آسان می‌کند.
+    <string name="custom_command_usage_msg">yt-dlp یک ابزار دستور متنی برای دانلود ویدئو است. Orca، استفاده از yt-dlp را با کمک محیط گرافیک قابل‌فهم، دستورات مرسوم پیش‌فرض، و قابلیت‌های اضافی آسان می‌کند.
 \n
 \nSeal با کمک ساختن، ذخیره و اجرا قالب‌های دستوری مرسوم به صورت مستقیم، همانند ترمینال، به شما اجازه می‌دهد تا از قابلیت‌های پیشرفته بهره‌مند شوید.
 \n

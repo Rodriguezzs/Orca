@@ -120,7 +120,7 @@
     <string name="share_fail_msg">Impossibile abbinare l\'URL al contenuto condiviso</string>
     <string name="subdirectory">Salva in una sottodirectory</string>
     <string name="battery_configuration">Configurazione della batteria</string>
-    <string name="service_title">Seal sta scaricando…</string>
+    <string name="service_title">Orca sta scaricando…</string>
     <string name="subdirectory_desc">Salva i file in cartelle chiamate come i rispettivi siti web</string>
     <string name="permission_issue">Problema relativo all\'autorizzazione di archiviazione</string>
     <string name="translate_desc">Contribuisci a tradurre questa applicazione su Hosted Weblate</string>
@@ -310,9 +310,9 @@
     <string name="ytdlp_update_action">Aggiorna yt-dlp</string>
     <string name="proxy">Proxy</string>
     <string name="quality">Qualità</string>
-    <string name="custom_command_usage_msg">yt-dlp è uno strumento da riga di comando per scaricare i video. Seal permette di usare facilmente yt-dlp provvedendo un\'intuitiva interfaccia grafica e altre funzionalità aggiuntive.
+    <string name="custom_command_usage_msg">yt-dlp è uno strumento da riga di comando per scaricare i video. Orca permette di usare facilmente yt-dlp provvedendo un\'intuitiva interfaccia grafica e altre funzionalità aggiuntive.
 \n
-\nPer un utilizzo avanzato di yt-dlp, Seal permette la creazione, l\'esecuzione e il salvataggio di comandi personalizzati, come fosse un terminale.
+\nPer un utilizzo avanzato di yt-dlp, Orca permette la creazione, l\'esecuzione e il salvataggio di comandi personalizzati, come fosse un terminale.
 \n
 \nDurante l\'utilizzo di comandi personalizzati la maggior parte delle opzioni dell\'interfaccia grafica verranno disabilitate.</string>
     <string name="enable_notifications_desc">L\'app ha bisogno del tuo permesso per inviare le notifiche sullo stato e progresso del download.</string>

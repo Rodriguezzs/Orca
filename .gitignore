@@ -17,3 +17,15 @@
 local.properties
 /keystore.properties
 .kotlin
+# Orca: local SDK, build artifacts and signing credentials
+/.local-build/
+/.kotlin/
+**/build/
+*.jks
+*.keystore
+*.apk
+*.aab
+.env
+.env.*
+
+/.idea/

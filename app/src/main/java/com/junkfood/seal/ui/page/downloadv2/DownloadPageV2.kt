@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FloatingActionButton
@@ -76,6 +77,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -206,8 +208,24 @@ fun DownloadPageV2(
     val clipboardManager = LocalClipboardManager.current
     val uriHandler = LocalUriHandler.current
 
+    var showSearchHub by rememberSaveable { mutableStateOf(false) }
+    var showAudioSearch by rememberSaveable { mutableStateOf(false) }
+    if (showSearchHub) {
+        NeravaSearchDialog(
+            onDismiss = { showSearchHub = false },
+            onOpenAudio = {
+                showSearchHub = false
+                showAudioSearch = true
+            },
+        )
+    }
+    if (showAudioSearch) {
+        OpenAudioSearchDialog(onDismiss = { showAudioSearch = false })
+    }
+
     DownloadPageImplV2(
         modifier = modifier,
+        searchCallback = { showSearchHub = true },
         taskDownloadStateMap = downloader.getTaskStateMap(),
         downloadCallback = {
             view.slightHapticFeedback()
@@ -319,6 +337,7 @@ fun DownloadPageImplV2(
     taskDownloadStateMap: SnapshotStateMap<Task, Task.State>,
     downloadCallback: () -> Unit = {},
     onMenuOpen: (() -> Unit) = {},
+    searchCallback: (() -> Unit)? = null,
     onActionPost: (Task, UiAction) -> Unit,
 ) {
     var activeFilter by remember { mutableStateOf(Filter.All) }
@@ -351,7 +370,7 @@ fun DownloadPageImplV2(
     Scaffold(
         modifier = modifier.fillMaxSize().statusBarsPadding(),
         containerColor = MaterialTheme.colorScheme.surface,
-        floatingActionButton = { FABs(modifier = Modifier, downloadCallback = downloadCallback) },
+        floatingActionButton = { FABs(modifier = Modifier, downloadCallback = downloadCallback, searchCallback = searchCallback) },
     ) { windowInsetsPadding ->
         val lazyListState = rememberLazyGridState()
         val windowWidthSizeClass = LocalWindowWidthState.current
@@ -548,44 +567,45 @@ fun Header(modifier: Modifier = Modifier, onMenuOpen: () -> Unit = {}) {
 }
 
 @Composable
-private fun HeaderCompact(modifier: Modifier = Modifier, onMenuOpen: () -> Unit) {
+private fun BrandTitle() {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Image(painterResource(R.drawable.nerava_mark), null, Modifier.size(36.dp))
+        Column {
+            Text("Orca", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+            Text(stringResource(R.string.download_queue), style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
 
+@Composable
+private fun HeaderCompact(modifier: Modifier = Modifier, onMenuOpen: () -> Unit) {
     Row(modifier = modifier.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onMenuOpen, modifier = Modifier) {
-            Icon(
-                imageVector = Icons.Outlined.Menu,
-                contentDescription = stringResource(R.string.show_navigation_drawer),
-                modifier = Modifier,
-            )
+        IconButton(onClick = onMenuOpen) {
+            Icon(Icons.Outlined.Menu, contentDescription = stringResource(R.string.show_navigation_drawer))
         }
         Spacer(modifier = Modifier.width(4.dp))
-        Text(
-            stringResource(R.string.download_queue),
-            style =
-                MaterialTheme.typography.titleLarge.copy(
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Medium,
-                ),
-        )
+        BrandTitle()
     }
 }
 
 @Composable
 private fun HeaderExpanded(modifier: Modifier = Modifier) {
     Row(modifier = modifier.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(
-            stringResource(R.string.download_queue),
-            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium),
-        )
+        BrandTitle()
     }
     Spacer(Modifier.height(4.dp))
 }
 
 @Composable
-fun FABs(modifier: Modifier = Modifier, downloadCallback: () -> Unit = {}) {
+fun FABs(modifier: Modifier = Modifier, downloadCallback: () -> Unit = {}, searchCallback: (() -> Unit)? = null) {
     val expanded = LocalWindowWidthState.current != WindowWidthSizeClass.Compact
     Column(modifier = modifier.padding(6.dp), horizontalAlignment = Alignment.End) {
+        if (searchCallback != null) {
+            FloatingActionButton(onClick = searchCallback, modifier = Modifier.padding(vertical = 4.dp)) {
+                Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.nerava_discover))
+            }
+        }
         FloatingActionButton(
             onClick = downloadCallback,
             content = {

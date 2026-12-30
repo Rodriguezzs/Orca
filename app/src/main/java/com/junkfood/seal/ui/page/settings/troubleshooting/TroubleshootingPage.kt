@@ -68,11 +68,11 @@ fun TroubleShootingPage(
                 OutlinedCard(modifier = Modifier.padding(16.dp)) {
                     PreferenceInfo(
                         modifier = Modifier,
-                        text = stringResource(R.string.issue_tracker_hint),
+                        text = stringResource(R.string.orca_issue_hint),
                     )
                     val knownIssueUrlSeal = "https://github.com/JunkFood02/Seal/issues/1399"
                     PreferenceItem(
-                        title = "Seal Issue Tracker",
+                        title = stringResource(R.string.orca_upstream_issues),
                         description = null,
                         icon = Icons.AutoMirrored.Outlined.OpenInNew,
                         onClick = { uriHandler.openUri(knownIssueUrlSeal) },

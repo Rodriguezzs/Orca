@@ -101,7 +101,7 @@
     <string name="subdirectory">Сачувај у потфолдер</string>
     <string name="permission_issue">Проблем с дозволом за приступ меморији</string>
     <string name="battery_configuration">Конфигурација батерије</string>
-    <string name="service_title">Seal преузима…</string>
+    <string name="service_title">Orca преузима…</string>
     <string name="translate">Преведи</string>
     <string name="prefix">Шаблон путање</string>
     <string name="embed_subtitles">Угради титлове</string>
@@ -338,9 +338,9 @@
     </plurals>
     <string name="ua_header">Заглавље User-Agent</string>
     <string name="export_to_file">Извези у фајл</string>
-    <string name="custom_command_usage_msg">yt-dlp је моћна алатка командне линије за преузимање видео снимака. Seal олакшава коришћење yt-dlp-а тако што пружа интуитивни GUI, унапред подешене вредности за уобичајене команде и друге додатне функције.
+    <string name="custom_command_usage_msg">yt-dlp је моћна алатка командне линије за преузимање видео снимака. Orca олакшава коришћење yt-dlp-а тако што пружа интуитивни GUI, унапред подешене вредности за уобичајене команде и друге додатне функције.
 \n
-\nЗа напредну употребу yt-dlp-а, Seal вам омогућава да направите, сачувате и извршите прилагођене командне шаблоне директно, баш као у терминалу.
+\nЗа напредну употребу yt-dlp-а, Orca вам омогућава да направите, сачувате и извршите прилагођене командне шаблоне директно, баш као у терминалу.
 \n
 \nКада користите прилагођене команде, већина GUI опција и функција би била онемогућена.</string>
     <string name="presets">Унапред подешено</string>

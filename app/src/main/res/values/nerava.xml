@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nerava_discover">Discover</string>
+    <string name="nerava_youtube">Search YouTube</string>
+    <string name="nerava_free_audio">Free audio</string>
+    <string name="nerava_query">Search songs or artists</string>
+    <string name="nerava_search">Search</string>
+    <string name="nerava_explanation">Results from the official YouTube site. Open a result in YouTube; this search does not download its videos or music.</string>
+    <string name="nerava_external">Open search in YouTube</string>
+    <string name="nerava_close">Close</string>
+    <string name="nerava_load_error">Could not load the search. Try opening YouTube.</string>
+    <string name="nerava_empty">Find something to listen to</string>
+    <string name="nerava_about">A local fork of Seal, GPL-3.0. Your own audio library, your own way.</string>
+    <string name="nerava_upstream">Original project: Seal</string>
+    <string name="nerava_local_updates">Local builds only; updates are distributed separately.</string>
+</resources>

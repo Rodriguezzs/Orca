@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nerava_providers">Buscadores</string>
+    <string name="nerava_provider_add">Adicionar buscador</string>
+    <string name="nerava_external_provider">Este buscador abre a pesquisa oficial do serviço. Resultados nativos exigem integração própria com a API.</string>
+    <string name="nerava_native_explanation">Busque pela API oficial do YouTube com sua chave. Sem chave, a busca abre no YouTube.</string>
+    <string name="nerava_key_needed">Adicione sua chave YouTube Data API v3 para pesquisar nativamente.</string>
+    <string name="nerava_key_configure">Configurar chave do YouTube</string>
+    <string name="nerava_key_help">Ative a YouTube Data API v3 no seu projeto Google Cloud e crie uma chave restrita. As consultas públicas têm cota. Insira a chave somente aqui; ela fica criptografada no aparelho.</string>
+    <string name="nerava_key_console">Abrir Google Cloud Console</string>
+    <string name="nerava_key_label">Chave API do YouTube</string>
+    <string name="nerava_key_saved">Chave salva (digite outra para substituir)</string>
+    <string name="nerava_save">Salvar</string>
+    <string name="nerava_remove">Remover</string>
+    <string name="nerava_secure_error">Falha ao salvar a chave criptografada. A chave não será salva em texto aberto.</string>
+    <string name="nerava_provider_help">Endereço da busca com {query}, ou cole um link de uma pesquisa já realizada. Exemplo: https://example.com/search?q={query}.</string>
+    <string name="nerava_provider_name">Nome do buscador</string>
+    <string name="nerava_provider_url">Endereço da busca</string>
+    <string name="nerava_provider_invalid">Endereço inválido ou já cadastrado (HTTPS obrigatório).</string>
+    <string name="nerava_provider_builtin">Buscadores incluídos</string>
+    <string name="nerava_key_error">Confira a chave, a ativação da API e a cota diária.</string>
+    <string name="orca_official_mode">Usar API oficial</string>
+    <string name="orca_public_mode_help">Sem chave, a busca abre no YouTube. Salve uma chave e ative a API oficial para resultados integrados.</string>
+    <string name="orca_provider_suggestions">Buscadores opcionais</string>
+    <string name="orca_provider_opt_in">Apenas o YouTube vem ativado. Escolha quais aparecem em Descobrir.</string>
+</resources>

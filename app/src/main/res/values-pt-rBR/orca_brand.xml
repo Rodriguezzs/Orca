@@ -1,0 +1,6 @@
+<resources>
+    <string name="orca_tagline">Sua biblioteca, do seu jeito.</string>
+    <string name="orca_package">Nome do pacote</string>
+    <string name="orca_upstream_issues">Problemas do projeto original (Seal)</string>
+    <string name="orca_issue_hint">Para problemas herdados, consulte o projeto original ou a dependência. O Orca ainda não possui um canal público de suporte.</string>
+</resources>

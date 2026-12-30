@@ -86,6 +86,8 @@ object UpdateUtil {
         }
 
     fun checkForUpdate(context: Context = App.context): Release? {
+        if (context.packageName.startsWith("dev.orca.audio") ||
+            context.packageName.startsWith("dev.nerava.audio")) return null
         val currentVersion = context.getCurrentVersion()
         val latestRelease = getLatestRelease()
         val latestVersion = latestRelease.name.toVersion()
